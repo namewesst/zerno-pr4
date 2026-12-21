@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /checkout/
+Sitemap: https://namewesst.github.io/zerno-pr4/sitemap.xml
