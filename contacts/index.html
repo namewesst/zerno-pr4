@@ -47,7 +47,16 @@
       <h1>Адрес и часы работы</h1>
       <p>Москва, ул. Покровка, 12, 5 минут от метро «Китай-город». Ежедневно с 7:30 до 22:00. Телефон +7 495 000-00-00.</p>
     </div>
-  <figure class="sub-photo"><img src="../img/espresso.jpg" alt="Чашка эспрессо в кофейне" width="960" height="540" loading="lazy"><figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:A_cup_of_espresso.jpg">Vee Satayamas</a>, CC BY-SA 4.0</figcaption></figure></main>
+  <figure class="sub-photo"><img src="../img/espresso.jpg" alt="Чашка эспрессо в кофейне" width="960" height="540" loading="lazy"><figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:A_cup_of_espresso.jpg">Vee Satayamas</a>, CC BY-SA 4.0</figcaption></figure>
+    <section class="section" aria-labelledby="visit-title"><h2 id="visit-title">Запланировать визит</h2>
+      <p>Учебная форма: выберите удобное время и количество гостей. Контактные данные не запрашиваются, бронь не оформляется.</p>
+      <form id="visit-form" data-pr14-form style="display:grid;gap:12px;max-width:420px">
+        <label for="visit-time">Время визита</label><select required id="visit-time"><option value="">Выберите время</option><option>Утро</option><option>День</option><option>Вечер</option></select>
+        <label for="visit-guests">Количество гостей</label><select id="visit-guests" required><option>1</option><option>2</option><option>3</option><option>4</option></select>
+        <button class="btn" type="submit">Подтвердить выбор</button>
+        <p id="visit-result" role="status" aria-live="polite"></p>
+      </form>
+    </section></main>
   <footer class="footer">
     <div class="container">
       <p>Кофейня «Зерно», Москва, ул. Покровка, 12. Ежедневно 7:30–22:00.</p>

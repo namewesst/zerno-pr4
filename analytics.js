@@ -76,7 +76,40 @@
     // определяются по URL посещённой страницы в настройках счётчиков.
   }
 
+  // ПР14 — отправляем только имя цели и только после согласия на аналитику.
+  function goal(name, done) {
+    if (!analyticsStarted || readConsent() !== 'yes' || typeof window.ym !== 'function') {
+      if (done) done();
+      return;
+    }
+    logEvent(name);
+    window.ym(metrikaId, 'reachGoal', name, {}, function () {
+      if (new URLSearchParams(location.search).has('_ym_debug')) console.info('PR14 goal sent: ' + name);
+      if (done) done();
+    });
+  }
+  function setupConversion() {
+    document.querySelectorAll('[data-pr14-cta]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0 || !analyticsStarted || readConsent() !== 'yes') {
+          goal('cta_click'); return;
+        }
+        event.preventDefault();
+        let navigated = false;
+        function go() { if (!navigated) { navigated = true; location.assign(link.href); } }
+        goal('cta_click', go); setTimeout(go, 700);
+      });
+    });
+    const form = document.querySelector('[data-pr14-form]');
+    if (form) form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) return;
+      document.getElementById('visit-result').textContent = 'Выбор подтверждён. Это учебная демонстрация, бронирование не создано.';
+      goal('form_submit');
+    });
+  }
   function setup() {
+    setupConversion();
     const style = document.createElement('style');
     style.textContent = `
       #zerno-consent {position:fixed;left:16px;right:16px;bottom:16px;
